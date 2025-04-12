@@ -6,7 +6,7 @@ import { ParticleBackground } from "@/components/particle-background";
 import { useState } from "react";
 
 export default function Portfolio() {
-  const [showParticles, setShowParticles] = useState(true);
+  const [showParticles, setShowParticles] = useState(false);
 
   return (
     <div className="relative min-h-screen flex flex-col">
@@ -53,12 +53,6 @@ export default function Portfolio() {
               <ThemeToggle />
             </div>
           </div>
-          <button
-            onClick={() => setShowParticles(!showParticles)}
-            className="mt-4 text-xs text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-          >
-            {showParticles ? "Disable particles" : "Enable particles"}
-          </button>
         </header>
 
         <section className="mb-12">
