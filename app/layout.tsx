@@ -1,10 +1,24 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const inter = Inter({ subsets: ["latin"] });
+// Chunky display pixel font for headings/name.
+const pressStart = Press_Start_2P({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-pixel",
+  display: "swap",
+});
+
+// Readable retro terminal font for body copy.
+const vt323 = VT323({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-retro",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Vineet Shah - Software Engineer",
@@ -24,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={`${pressStart.variable} ${vt323.variable} font-retro`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

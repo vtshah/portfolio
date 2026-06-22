@@ -2,155 +2,111 @@
 import { FiGithub, FiTwitter, FiLinkedin, FiYoutube } from "react-icons/fi";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ParticleBackground } from "@/components/particle-background";
-import { useState } from "react";
+import { CozyDeskScene } from "@/components/pixel/cozy-desk-scene";
+
+const socials = [
+  { href: "https://github.com/vtshah", label: "GitHub", icon: FiGithub },
+  { href: "https://x.com/_VineetShah", label: "Twitter", icon: FiTwitter },
+  { href: "https://www.linkedin.com/in/vtshah/", label: "LinkedIn", icon: FiLinkedin },
+  { href: "https://www.youtube.com/@VineetShahT", label: "YouTube", icon: FiYoutube },
+];
+
+function RetroLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="text-retro-accent underline decoration-2 underline-offset-2 hover:bg-retro-accent/20"
+    >
+      {children}
+    </Link>
+  );
+}
 
 export default function Portfolio() {
-  const [showParticles, setShowParticles] = useState(false);
-
   return (
-    <div className="relative min-h-screen flex flex-col">
-      {showParticles && <ParticleBackground />}
+    <div className="min-h-screen flex flex-col">
+      <div className="max-w-3xl mx-auto w-full px-4 py-10 flex-grow">
+        {/* Hero */}
+        <header className="mb-10">
+          <div className="flex justify-end mb-4">
+            <ThemeToggle />
+          </div>
 
-      <div className="max-w-3xl mx-auto px-4 py-12 relative z-10 flex-grow">
-        <header className="text-center mb-12">
-          <h1 className="text-4xl font-bold  mb-1">Vineet Shah</h1>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Software Engineer
-          </p>
+          <CozyDeskScene />
 
-          <div className="flex items-center justify-center gap-4">
-            <Link
-              href="https://github.com/vtshah"
-              className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              <FiGithub size={20} />
-              <span className="sr-only">GitHub</span>
-            </Link>
-            <Link
-              href="https://x.com/_VineetShah"
-              className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              <FiTwitter size={20} />
-              <span className="sr-only">Twitter</span>
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/vtshah/"
-              className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              <FiLinkedin size={20} />
-              <span className="sr-only">LinkedIn</span>
-            </Link>
-            <Link
-              href="https://www.youtube.com/@VineetShahT"
-              className="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200"
-            >
-              <FiYoutube size={20} />
-              <span className="sr-only">LinkedIn</span>
-            </Link>
+          <div className="text-center mt-6">
+            <h1 className="font-pixel text-2xl sm:text-3xl leading-tight text-retro-ink">
+              Vineet Shah
+            </h1>
+            <p className="font-pixel text-[10px] sm:text-xs text-retro-accent mt-3 tracking-wide">
+              SOFTWARE ENGINEER
+            </p>
+            <p className="text-base text-retro-ink/70 mt-2">
+              psst — move your mouse, click the desk, find the secret
+              <span className="font-pixel text-[8px] align-middle"> ↑↑↓↓←→←→ B A</span>
+            </p>
+          </div>
 
-            <div className="ml-2">
-              <ThemeToggle />
-            </div>
+          <div className="flex items-center justify-center gap-3 mt-5">
+            {socials.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={label}
+                href={href}
+                aria-label={label}
+                className="pixel-btn w-11 h-11 text-retro-ink"
+              >
+                <Icon size={20} />
+              </Link>
+            ))}
           </div>
         </header>
 
-        <section className="mb-12">
-          <h2 className="text-xl font-semibold mb-4 dark:text-white">About</h2>
-          <div className="space-y-4 text-gray-700 dark:text-gray-300">
+        {/* About */}
+        <section className="mb-10">
+          <h2 className="font-pixel text-base text-retro-ink mb-2">About</h2>
+          <div className="pixel-divider mb-5" />
+          <div className="pixel-card p-5 space-y-4 text-retro-ink/90 leading-relaxed">
             <p>
               Hi, I'm Vineet! I'm a founding engineer at{" "}
-              <Link
-                href="https://www.getflipturn.com"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                Flipturn
-              </Link>
-              , an EV charging platform. Previously, I worked at{" "}
-              <Link
-                href="https://www.samsara.com"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                Samsara
-              </Link>
-              , an IOT company.
+              <RetroLink href="https://www.getflipturn.com">Flipturn</RetroLink>, an EV
+              charging platform. Previously, I worked at{" "}
+              <RetroLink href="https://www.samsara.com">Samsara</RetroLink>, an IOT company.
             </p>
             <p>
-              I studied computer science at the University of Maryland, College
-              Park.
+              I studied computer science at the University of Maryland, College Park.
             </p>
             <p>
               I interned at{" "}
-              <Link
-                href="https://www.samsara.com"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                Samsara
-              </Link>
-              ,{" "}
-              <Link
-                href="https://aws.amazon.com"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                AWS
-              </Link>
-              ,{" "}
-              <Link
-                href="https://www.finra.org"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                FINRA
-              </Link>
-              , and{" "}
-              <Link
-                href="https://www.weatherbug.com"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                Weatherbug
-              </Link>
-              .
+              <RetroLink href="https://www.samsara.com">Samsara</RetroLink>,{" "}
+              <RetroLink href="https://aws.amazon.com">AWS</RetroLink>,{" "}
+              <RetroLink href="https://www.finra.org">FINRA</RetroLink>, and{" "}
+              <RetroLink href="https://www.weatherbug.com">Weatherbug</RetroLink>.
             </p>
             <p>
               Outside of work, I also did a VC fellowship at{" "}
-              <Link
-                href="https://www.comma.vc"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                Comma Capital
-              </Link>
-              , and served on the board for the{" "}
-              <Link
-                href="https://www.yja.org"
-                className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-              >
-                Young Jains of America
-              </Link>
-              .
+              <RetroLink href="https://www.comma.vc">Comma Capital</RetroLink>, and served on
+              the board for the{" "}
+              <RetroLink href="https://www.yja.org">Young Jains of America</RetroLink>.
             </p>
           </div>
         </section>
 
+        {/* Projects */}
         <section>
-          <h2 className="text-xl font-semibold mb-6 dark:text-white">
-            Projects
-          </h2>
-
-          <div className="p-8 text-center border border-dashed border-gray-300 dark:border-gray-700 rounded-lg">
-            <h3 className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Coming soon...
-            </h3>
+          <h2 className="font-pixel text-base text-retro-ink mb-2">Projects</h2>
+          <div className="pixel-divider mb-5" />
+          <div className="pixel-card p-8 text-center">
+            <p className="font-pixel text-xs text-retro-ink animate-pulse">
+              ▹ COMING SOON ◃
+            </p>
+            <p className="text-retro-ink/60 mt-3">loading next level…</p>
           </div>
         </section>
       </div>
 
-      <footer className="mt-12 pt-6 mb-8 text-center text-md text-gray-500 dark:text-gray-400">
+      <footer className="py-8 text-center text-retro-ink/60">
         Built with{" "}
-        <Link
-          href="https://exponent.run"
-          className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-        >
-          exponent.run
-        </Link>
+        <RetroLink href="https://exponent.run">exponent.run</RetroLink>
       </footer>
     </div>
   );

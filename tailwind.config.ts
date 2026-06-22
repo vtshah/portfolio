@@ -19,7 +19,22 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        pixel: ["var(--font-pixel)", "monospace"],
+        retro: ["var(--font-retro)", "monospace"],
+      },
+      boxShadow: {
+        pixel: "4px 4px 0 0 hsl(var(--retro-shadow))",
+        "pixel-lg": "6px 6px 0 0 hsl(var(--retro-shadow))",
+      },
       colors: {
+        retro: {
+          bg: "hsl(var(--retro-bg))",
+          panel: "hsl(var(--retro-panel))",
+          ink: "hsl(var(--retro-ink))",
+          line: "hsl(var(--retro-line))",
+          accent: "hsl(var(--retro-accent))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

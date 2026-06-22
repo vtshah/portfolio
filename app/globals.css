@@ -67,11 +67,95 @@
 }
 
 @layer base {
+  :root {
+    /* Cozy retro accent tokens */
+    --retro-bg: 36 60% 96%;
+    --retro-panel: 38 56% 92%;
+    --retro-ink: 28 35% 18%;
+    --retro-line: 28 30% 28%;
+    --retro-accent: 18 78% 52%;
+    --retro-shadow: 28 35% 18%;
+  }
+
+  .dark {
+    --retro-bg: 251 28% 12%;
+    --retro-panel: 250 25% 17%;
+    --retro-ink: 250 30% 90%;
+    --retro-line: 250 20% 70%;
+    --retro-accent: 30 90% 60%;
+    --retro-shadow: 252 35% 5%;
+  }
+
   * {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: hsl(var(--retro-bg));
+    color: hsl(var(--retro-ink));
+    font-size: 1.25rem;
+    line-height: 1.5;
+    image-rendering: pixelated;
+  }
+}
+
+@layer components {
+  /* Crisp nearest-neighbor upscaling for canvas pixel art */
+  .pixel-scene-wrap {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .pixel-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    touch-action: none;
+  }
+
+  /* Blocky, offset "pixel" border via stacked box-shadows */
+  .pixel-card {
+    background-color: hsl(var(--retro-panel));
+    border: 3px solid hsl(var(--retro-line));
+    box-shadow: 6px 6px 0 0 hsl(var(--retro-shadow));
+    border-radius: 0;
+  }
+
+  .pixel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: hsl(var(--retro-panel));
+    border: 2px solid hsl(var(--retro-line));
+    box-shadow: 3px 3px 0 0 hsl(var(--retro-shadow));
+    border-radius: 0;
+    transition: transform 60ms steps(2), box-shadow 60ms steps(2);
+  }
+  .pixel-btn:hover {
+    background-color: hsl(var(--retro-accent) / 0.18);
+  }
+  .pixel-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 hsl(var(--retro-shadow));
+  }
+
+  /* Heading underline made of pixel blocks */
+  .pixel-divider {
+    height: 4px;
+    background-image: repeating-linear-gradient(
+      to right,
+      hsl(var(--retro-line)) 0,
+      hsl(var(--retro-line)) 8px,
+      transparent 8px,
+      transparent 14px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-btn {
+    transition: none;
   }
 }
 
